@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidate Performance Intelligence | Agilisium Executive Review</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+
+<body>
+
+  <!-- STICKY COMPACT EXECUTIVE RIBBON HEADER (85PX HEIGHT) -->
+  <header class="executive-ribbon-container">
+    <div class="executive-ribbon-inner">
+
+      <!-- LEFT SECTION (25%): BRAND & PROMINENT TITLES -->
+      <div class="ribbon-left-section">
+        <img src="agilisium.png" alt="Agilisium Logo" class="ribbon-logo-img">
+        <div class="ribbon-titles-wrapper">
+          <h1 class="ribbon-main-title">LEADERBOARD</h1>
+          <p class="ribbon-subtitle">Executive Leadership Review</p>
+        </div>
+      </div>
+
+      <!-- CENTER SECTION (45%): COMPACT SINGLE-ROW BUSINESS CONTEXT BADGES -->
+      <div class="ribbon-center-section">
+        <div class="badge-pill">
+          <span class="badge-icon">📚</span>
+          <span class="badge-label">Batch:</span>
+          <strong id="badge-batch" class="badge-val">Batch-12</strong>
+        </div>
+        <div class="badge-pill">
+          <span class="badge-icon">📅</span>
+          <span class="badge-label">Reporting:</span>
+          <strong id="badge-period" class="badge-val">July 2026</strong>
+        </div>
+        <div class="badge-pill">
+          <span class="badge-icon">👥</span>
+          <span class="badge-label">Candidates:</span>
+          <strong id="badge-candidates" class="badge-val">29</strong>
+        </div>
+        <div class="badge-pill">
+          <span class="badge-icon">🕒</span>
+          <span class="badge-label">Updated:</span>
+          <strong id="badge-refresh" class="badge-val">Today</strong>
+        </div>
+        <div class="badge-pill badge-pill-health">
+          <span class="badge-icon">🎯</span>
+          <span class="badge-label">Batch Health:</span>
+          <strong id="badge-health" class="badge-val">🟢 Excellent</strong>
+        </div>
+      </div>
+
+      <!-- RIGHT SECTION (30%): ESSENTIAL CONTROLS TOOLBAR -->
+      <div class="ribbon-right-section">
+        <div class="search-control-box">
+          <span class="search-icon-sm">🔍</span>
+          <input type="text" id="search-input" placeholder="Search Candidate...">
+        </div>
+
+        <select class="control-select-sm" id="filter-batch">
+          <option value="ALL">All Batches</option>
+          <option value="Batch-12" selected>Batch-12</option>
+        </select>
+
+        <select class="control-select-sm" id="filter-dept">
+          <option value="ALL">All Depts</option>
+        </select>
+
+        <select class="control-select-sm" id="filter-mentor">
+          <option value="ALL">All Mentors</option>
+        </select>
+
+        <!-- EXPORT DROPDOWN (CSV / PDF) -->
+        <div class="export-dropdown">
+          <button class="control-btn-sm btn-primary-sm" id="btn-export-toggle">📥 Export ▾</button>
+          <div class="export-menu" id="export-menu">
+            <button class="export-item" id="btn-export-csv">📊 Export CSV</button>
+            <button class="export-item" id="btn-export-pdf">📄 Export PDF</button>
+          </div>
+        </div>
+
+        <!-- PRESENTATION / STORY MODE BUTTON -->
+        <button class="control-btn-sm btn-story-sm" id="btn-story-mode" title="Start Guided Executive Storytelling Tour">🎬 Story Mode</button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN DASHBOARD CONTENT -->
+  <div class="dashboard-container">
+
+    <!-- SECTION 1: EXECUTIVE SNAPSHOT -->
+    <section id="section-1">
+      <div class="section-header">
+        <h2 class="section-title">1. Executive Snapshot</h2>
+        <p class="section-subtitle">Overall Cohort Vitality and Batch Health Overview</p>
+      </div>
+
+      <!-- EXACTLY 6 KPI CARDS -->
+      <div class="snapshot-kpi-grid" id="kpi-grid">
+        <!-- Dynamically rendered -->
+      </div>
+
+      <!-- DYNAMIC EXECUTIVE SUMMARY -->
+      <div class="executive-summary-banner">
+        <div class="summary-tag">📋 Executive Summary</div>
+        <p class="summary-paragraph" id="executive-summary-text">Loading summary narrative...</p>
+      </div>
+
+      <!-- DEPLOYMENT READINESS BREAKDOWN STRIP -->
+      <div class="readiness-banner" id="readiness-banner">
+        <!-- Dynamically rendered -->
+      </div>
+    </section>
+
+    <!-- SECTION 2: EXECUTIVE LEADERBOARD (CENTERPIECE - FULL / FILTERABLE) -->
+    <section id="section-2">
+      <div class="section-header">
+        <h2 class="section-title">2. Executive Leaderboard</h2>
+        <p class="section-subtitle">Candidate Ranking & Performance Context (<span id="leaderboard-count-text">Showing All Trainees</span>) &nbsp;<span class="click-hint">💡 Click any candidate row for detailed radar spotlight</span></p>
+      </div>
+
+      <!-- EXECUTIVE STORY PRESET LENSES TOOLBAR -->
+      <div class="story-lenses-bar" id="story-lenses-bar">
+        <span class="lens-label">🎯 Story Lenses:</span>
+        <button class="lens-pill active" data-lens="ALL">All Trainees</button>
+        <button class="lens-pill" data-lens="TOP">🥇 Top 10</button>
+        <button class="lens-pill" data-lens="STARS">🚀 Rising Stars</button>
+        <button class="lens-pill" data-lens="ATTENTION">⚠️ Leadership Support</button>
+        <button class="lens-pill" data-lens="WARNING">🚨 Early Warning</button>
+        <button class="lens-pill" data-lens="READY">🟢 Client Ready</button>
+      </div>
+
+      <div class="table-card">
+        <table class="executive-table">
+          <thead>
+            <tr>
+              <th style="width: 60px;">Rank</th>
+              <th>Candidate Name</th>
+              <th style="width: 170px;">Overall Score & Readiness</th>
+              <th style="width: 70px;">Trend</th>
+              <th>Achievement Badge</th>
+              <th>Why this Candidate is Ranked Here</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-tbody">
+            <!-- Dynamically rendered -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PERFORMANCE DRIVERS -->
+    <section id="section-3">
+      <div class="section-header">
+        <h2 class="section-title">3. Performance Drivers</h2>
+        <p class="section-subtitle">Methodology and Primary Success Contributors</p>
+      </div>
+
+      <div class="drivers-layout">
+        <!-- SINGLE CLEAN CHART VISUALIZATION WITH TOGGLE -->
+        <div class="driver-chart-card">
+          <div class="chart-toggle-header">
+            <span class="chart-title-sm" id="driver-chart-title">Formula Weight Distribution</span>
+            <div class="chart-tab-group">
+              <button class="chart-tab active" id="tab-chart-weights">Weights</button>
+              <button class="chart-tab" id="tab-chart-depts">Dept Avg</button>
+            </div>
+          </div>
+          <div style="position: relative; height: 260px;">
+            <canvas id="driversChart"></canvas>
+          </div>
+        </div>
+
+        <!-- WHAT CONTRIBUTES MOST TO SUCCESS -->
+        <div class="driver-analysis-card">
+          <h3 style="font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 6px;">What contributes most to success?</h3>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.55;" id="driver-analysis-text">
+            Loading success driver analysis...
+          </p>
+          <div class="driver-list" id="driver-weights-list">
+            <!-- Dynamically rendered list -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: MOMENTUM & RISING STARS (TOP 5 ONLY) -->
+    <section id="section-4">
+      <div class="section-header">
+        <h2 class="section-title">4. Momentum & Rising Stars</h2>
+        <p class="section-subtitle">Who will become tomorrow's top performer?</p>
+      </div>
+
+      <div class="rising-stars-grid" id="rising-stars-grid">
+        <!-- Dynamically rendered Top 5 -->
+      </div>
+    </section>
+
+    <!-- SECTION 5: LEADERSHIP ATTENTION -->
+    <section id="section-5">
+      <div class="section-header">
+        <h2 class="section-title">5. Leadership Attention</h2>
+        <p class="section-subtitle">Candidates Requiring Support & Positive Recommended Actions</p>
+      </div>
+
+      <div class="support-grid" id="support-grid">
+        <!-- Dynamically rendered -->
+      </div>
+    </section>
+
+    <!-- SECTION 6: EXECUTIVE INSIGHTS -->
+    <section id="section-6">
+      <div class="section-header">
+        <h2 class="section-title">6. Executive Insights</h2>
+        <p class="section-subtitle">Key Leadership Observations and Takeaways</p>
+      </div>
+
+      <div class="insights-card">
+        <ul class="insights-list" id="insights-list">
+          <!-- Dynamically rendered 5-7 bullet points -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 7: EARLY WARNING SYSTEM -->
+    <section id="section-7">
+      <div class="section-header">
+        <h2 class="section-title" style="color: #f87171;">7. Early Warning System</h2>
+        <p class="section-subtitle">Trainees Requiring Immediate Attention & Targeted Areas to Improve</p>
+      </div>
+
+      <div class="warning-grid" id="early-warning-grid">
+        <!-- Dynamically rendered 3 lowest performing trainees -->
+      </div>
+    </section>
+
+  </div>
+
+  <!-- CANDIDATE SPOTLIGHT RADAR MODAL -->
+  <div class="modal-overlay" id="candidate-modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="modal-close-btn">&times;</button>
+      
+      <div class="modal-header">
+        <div class="modal-avatar" id="modal-avatar">KT</div>
+        <div class="modal-title-group">
+          <h2 id="modal-name">Karthik Thiyagarajan</h2>
+          <p id="modal-sub">ID: CI268 | Dept: DCG | Mentor: Deepak Verma</p>
+          <div class="modal-tags" id="modal-tags">
+            <span class="badge-tag" id="modal-badge-tag">🥇 Consistency Champion</span>
+            <span class="readiness-pill readiness-ready" id="modal-readiness-pill">Client Ready 🟢</span>
+          </div>
+        </div>
+        <div class="modal-score-box">
+          <div class="modal-score-num" id="modal-score">100</div>
+          <div class="modal-score-label">Overall Score</div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-grid">
+          <!-- Left: Competency Radar Chart -->
+          <div class="modal-chart-box">
+            <h3 class="modal-box-title">Competency Radar Profile</h3>
+            <div style="height: 250px; position: relative;">
+              <canvas id="modalRadarChart"></canvas>
+            </div>
+          </div>
+          <!-- Right: Detailed Metrics & Rationale -->
+          <div class="modal-details-box">
+            <h3 class="modal-box-title">Performance Metrics</h3>
+            <div class="modal-metrics-grid">
+              <div class="m-metric-item">
+                <span class="m-metric-label">Assessment</span>
+                <strong class="m-metric-val" id="m-assessment">100%</strong>
+              </div>
+              <div class="m-metric-item">
+                <span class="m-metric-label">Attendance</span>
+                <strong class="m-metric-val" id="m-attendance">100%</strong>
+              </div>
+              <div class="m-metric-item">
+                <span class="m-metric-label">Task Completion</span>
+                <strong class="m-metric-val" id="m-tasks">100%</strong>
+              </div>
+              <div class="m-metric-item">
+                <span class="m-metric-label">Course Completion</span>
+                <strong class="m-metric-val" id="m-courses">100%</strong>
+              </div>
+              <div class="m-metric-item">
+                <span class="m-metric-label">Duolingo Streak</span>
+                <strong class="m-metric-val" id="m-duo">15 days</strong>
+              </div>
+              <div class="m-metric-item">
+                <span class="m-metric-label">Elevate Streak</span>
+                <strong class="m-metric-val" id="m-ele">15 days</strong>
+              </div>
+            </div>
+
+            <div class="modal-section-block">
+              <h4>Why Ranked Here</h4>
+              <p id="m-why">Achieved highest assessment mark...</p>
+            </div>
+            <div class="modal-section-block">
+              <h4>Recommended Leadership Action</h4>
+              <p id="m-action">Fast-track to client billable project placement.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="control-btn-sm" id="modal-prev-btn">← Previous</button>
+        <span class="modal-nav-info" id="modal-nav-info">Candidate 1 of 27</span>
+        <button class="control-btn-sm" id="modal-next-btn">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING EXECUTIVE STORYMODE TOOLBAR -->
+  <div class="story-presenter-bar" id="story-presenter-bar">
+    <div class="story-bar-inner">
+      <div class="story-bar-left">
+        <span class="story-badge">🎬 STORY MODE</span>
+        <div>
+          <h4 id="story-step-title">Section 1: Executive Snapshot</h4>
+          <p id="story-step-subtitle">Cohort Vitality & Overall Health Overview</p>
+        </div>
+      </div>
+      <div class="story-bar-controls">
+        <button class="control-btn-sm" id="story-prev-btn">← Previous</button>
+        <span class="story-step-counter" id="story-step-counter">Step 1 of 7</span>
+        <button class="control-btn-sm btn-primary-sm" id="story-next-btn">Next Section →</button>
+        <button class="control-btn-sm btn-close-story" id="story-exit-btn">✖ Exit Tour</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
